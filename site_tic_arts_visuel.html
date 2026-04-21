@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'utilisation des TIC en arts visuel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #54a0ff, #5f27cd);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Drip Paint Effect */
+        .drip-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .drip-left, .drip-right {
+            position: fixed;
+            top: 0;
+            width: 80px;
+            height: 100vh;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .drip-left {
+            left: 0;
+            background: linear-gradient(90deg, rgba(255,107,107,0.9), rgba(255,107,107,0.5), transparent);
+        }
+
+        .drip-right {
+            right: 0;
+            background: linear-gradient(-90deg, rgba(155,89,182,0.9), rgba(155,89,182,0.5), transparent);
+        }
+
+        .drip {
+            position: absolute;
+            bottom: 0;
+            width: 40px;
+            background: linear-gradient(180deg, var(--drip-color), transparent);
+            border-radius: 0 0 20px 20px;
+            animation: dripFlow 3s ease-in-out infinite;
+        }
+
+        @keyframes dripFlow {
+            0%, 100% { height: var(--drip-height); }
+            50% { height: calc(var(--drip-height) + 30px); }
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Main Content */
+        main {
+            padding: 2rem;
+            margin: 0 auto;
+            max-width: 1400px;
+        }
+
+        /* Page d'Accueil */
+        .home-hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 30px;
+            margin: 2rem 0;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .home-hero h1 {
+            font-size: 3.5rem;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 1rem;
+            animation: titlePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .home-hero p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.95);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .color-palette {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .color-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            animation: bounce 2s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .color-box:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .color-box:nth-child(1) { background: #ff6b6b; animation-delay: 0s; }
+        .color-box:nth-child(2) { background: #feca57; animation-delay: 0.2s; }
+        .color-box:nth-child(3) { background: #48dbfb; animation-delay: 0.4s; }
+        .color-box:nth-child(4) { background: #ff9ff3; animation-delay: 0.6s; }
+        .color-box:nth-child(5) { background: #54a0ff; animation-delay: 0.8s; }
+        .color-box:nth-child(6) { background: #5f27cd; animation-delay: 1s; }
+        .color-box:nth-child(7) { background: #10e34a; animation-delay: 1.2s; }
+        .color-box:nth-child(8) { background: #ff3842; animation-delay: 1.4s; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Paint Splash */
+        .paint-splash {
+            position: fixed;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            filter: blur(30px);
+            opacity: 0.4;
+            z-index: -1;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .paint-splash:nth-child(1) { background: #ff6b6b; top: 10%; left: 10%; animation-delay: 0s; }
+        .paint-splash:nth-child(2) { background: #feca57; top: 60%; left: 80%; animation-delay: 2s; }
+        .paint-splash:nth-child(3) { background: #48dbfb; top: 30%; right: 10%; animation-delay: 4s; }
+        .paint-splash:nth-child(4) { background: #ff9ff3; bottom: 10%; left: 30%; animation-delay: 6s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -30px) scale(1.1); }
+            50% { transform: translate(0, -50px) scale(1); }
+            75% { transform: translate(-30px, -30px) scale(0.9); }
+        }
+
+        /* Minecraft Page */
+        .minecraft-header {
+            background: linear-gradient(135deg, #4c9f4c, #2d8a2d);
+            padding: 3rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 40px rgba(76,159,76,0.4);
+        }
+
+        .minecraft-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-section {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .info-section h2 {
+            color: #2d8a2d;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #4c9f4c;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-section h2 .icon {
+            width: 40px;
+            height: 40px;
+            background: #4c9f4c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid #4c9f4c;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .feature-card h3 {
+            color: #2d8a2d;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .feature-card p {
+            color: #495057;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Pour/Contre */
+        .pros-cons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .pros-box, .cons-box {
+            padding: 2rem;
+            border-radius: 20px;
+        }
+
+        .pros-box {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+        }
+
+        .cons-box {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+        }
+
+        .pros-box h3 {
+            color: #155724;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cons-box h3 {
+            color: #721c24;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pros-box ul, .cons-box ul {
+            list-style: none;
+        }
+
+        .pros-box li, .cons-box li {
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .pros-box li {
+            background: rgba(255,255,255,0.5);
+        }
+
+        .cons-box li {
+            background: rgba(255,255,255,0.5);
+        }
+
+        /* Image Gallery */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-item p {
+            font-weight: 600;
+            color: #2d8a2d;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 60px;
+            right: 10px;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            z-index: 2000;
+            max-width: 350px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-panel h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #4c9f4c;
+        }
+
+        .admin-panel input, .admin-panel textarea, .admin-panel select {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .admin-panel button {
+            width: 100%;
+            padding: 0.8rem;
+            background: #4c9f4c;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-panel button:hover {
+            background: #3d8a3d;
+        }
+
+        .admin-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: #4c9f4c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 2000;
+            transition: transform 0.3s ease;
+        }
+
+        .admin-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* ComfyUI Page Styles */
+        #comfyui .minecraft-header {
+            background: linear-gradient(135deg, #7c3aed, #4f46e5, #9333ea);
+            box-shadow: 0 10px 40px rgba(124, 58, 237, 0.4);
+        }
+
+        #comfyui .info-section h2 {
+            color: #7c3aed;
+            border-bottom-color: #9333ea;
+        }
+
+        #comfyui .info-section h2 .icon {
+            background: #9333ea;
+        }
+
+        #comfyui .feature-card {
+            border-left-color: #9333ea;
+        }
+
+        #comfyui .feature-card h3 {
+            color: #7c3aed;
+        }
+
+        #comfyui .pros-box {
+            background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+        }
+
+        #comfyui .cons-box {
+            background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+        }
+
+        #comfyui .gallery-item p {
+            color: #7c3aed;
+        }
+
+        #comfyui .gallery-item img {
+            background: linear-gradient(135deg, #7c3aed, #9333ea);
+        }
+
+        /* TIC Simples Page Styles */
+        #simples .info-section h2 {
+            color: #e11d48;
+            border-bottom-color: #ec4899;
+        }
+
+        #simples .info-section h2 .icon {
+            background: #e11d48;
+        }
+
+        #simples .feature-card {
+            border-left-color: #f43f5e;
+        }
+
+        #simples .feature-card h3 {
+            color: #be185d;
+        }
+
+        /* AI Glow Effect */
+        .ai-glow {
+            position: relative;
+        }
+
+        .ai-glow::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(147, 51, 234, 0.1) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            animation: aiPulse 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes aiPulse {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .home-hero h1 {
+                font-size: 2rem;
+            }
+            
+            nav {
+                gap: 0.5rem;
+                padding: 0.5rem;
+            }
+            
+            nav a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Content editable styling */
+        .editable-content {
+            outline: 2px dashed transparent;
+            transition: outline 0.3s ease;
+        }
+
+        .editable-content:focus, .editable-content:hover {
+            outline: 2px dashed #4c9f4c;
+        }
+
+        .admin-mode .editable-content {
+            outline: 2px dashed #ff6b6b;
+            cursor: text;
+        }
+    </style>
+</head>
+<body>
+    <!-- Paint Splashes Background -->
+    <div class="paint-splash"></div>
+    <div class="paint-splash"></div>
+    <div class="paint-splash"></div>
+    <div class="paint-splash"></div>
+
+    <!-- Drip Effects -->
+    <div class="drip-left">
+        <div class="drip" style="left: 5px; height: 120px; --drip-color: #ff6b6b; --drip-height: 100px;"></div>
+        <div class="drip" style="left: 25px; height: 80px; --drip-color: #feca57; --drip-height: 80px; animation-delay: 0.5s;"></div>
+        <div class="drip" style="left: 45px; height: 150px; --drip-color: #ff9ff3; --drip-height: 120px; animation-delay: 1s;"></div>
+        <div class="drip" style="left: 65px; height: 60px; --drip-color: #54a0ff; --drip-height: 60px; animation-delay: 1.5s;"></div>
+    </div>
+    
+    <div class="drip-right">
+        <div class="drip" style="right: 5px; height: 140px; --drip-color: #5f27cd; --drip-height: 110px;"></div>
+        <div class="drip" style="right: 25px; height: 90px; --drip-color: #48dbfb; --drip-height: 90px; animation-delay: 0.7s;"></div>
+        <div class="drip" style="right: 45px; height: 130px; --drip-color: #ff6b6b; --drip-height: 100px; animation-delay: 1.2s;"></div>
+        <div class="drip" style="right: 65px; height: 70px; --drip-color: #ff9ff3; --drip-height: 70px; animation-delay: 1.7s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#accueil" class="active" onclick="showPage('accueil')">Accueil</a>
+        <a href="#minecraft" onclick="showPage('minecraft')">Minecraft Éducation</a>
+        <a href="#comfyui" onclick="showPage('comfyui')">Comfy UI</a>
+        <a href="#vide" onclick="showPage('vide')">À venir</a>
+        <a href="#simples" onclick="showPage('simples')">TIC simples</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page d'Accueil -->
+        <div id="accueil" class="page">
+            <div class="home-hero">
+                <h1 class="editable-content" contenteditable="false">L'utilisation des TIC en arts visuel</h1>
+                <p class="editable-content" contenteditable="false">Explorez comment les technologies transforment l'enseignement des arts visuels. Découvrez Minecraft Éducation et ses possibilités créatives infinies.</p>
+                
+                <div class="color-palette">
+                    <div class="color-box" style="background: #ff6b6b;"></div>
+                    <div class="color-box" style="background: #feca57;"></div>
+                    <div class="color-box" style="background: #48dbfb;"></div>
+                    <div class="color-box" style="background: #ff9ff3;"></div>
+                    <div class="color-box" style="background: #54a0ff;"></div>
+                    <div class="color-box" style="background: #5f27cd;"></div>
+                    <div class="color-box" style="background: #10e34a;"></div>
+                    <div class="color-box" style="background: #ff3842;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Minecraft Éducation Page -->
+        <div id="minecraft" class="page" style="display: none;">
+            <div class="minecraft-header">
+                <h1 class="editable-content" contenteditable="false">Minecraft Éducation</h1>
+                <p class="editable-content" contenteditable="false">Une plateforme créative pour l'enseignement des arts visuels</p>
+            </div>
+
+            <div class="info-section">
+                <h2><span class="icon">✓</span> Pour</h2>
+                
+                <div class="pros-cons">
+                    <div class="pros-box">
+                        <h3>✓ Avantages</h3>
+                        <ul>
+                            <li>✓ <strong>Avatar</strong> - Personnalisation complète du personnage</li>
+                            <li>✓ <strong>Mode créatif</strong> sans monstre possible, blocs disponibles à l'infini</li>
+                            <li>✓ <strong>Pixel art</strong> - Création d'oeuvres en voxels</li>
+                            <li>✓ <strong>Texture visuelle</strong> - Palette de couleur complète</li>
+                            <li>✓ <strong>Composition</strong> - Contrôle total de l'espace</li>
+                            <li>✓ <strong>Interface différente</strong> mais environ même nombre de blocs</li>
+                            <li>✓ <strong>Modèles</strong> - Peut prendre un modèle existant ou créer</li>
+                            <li>✓ <strong>2D debout ou couché</strong> - Orientation flexible</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="pros-box">
+                        <h3>✓ Avantages (suite)</h3>
+                        <ul>
+                            <li>✓ <strong>Multijoueur</strong> - Créer un monde pour toute la classe</li>
+                            <li>✓ <strong>Mode remplir</strong> - Remplissage rapide</li>
+                            <li>✓ <strong>Laine couleurs</strong> - Base + autres matériaux</li>
+                            <li>✓ <strong>Texte</strong> - Écrire avec éléments du tableau périodique</li>
+                            <li>✓ <strong>Grande sélection</strong> -Textures variées</li>
+                            <li>✓ <strong>Oxydation</strong> - Cuivre change avec le temps</li>
+                            <li>✓ <strong>Miel</strong> - Éviter l'oxydation</li>
+                            <li>✓ <strong>Ombrage/Éclairage</strong> - Contrôle de la lumière</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="feature-grid" style="margin-top: 2rem;">
+                    <div class="feature-card">
+                        <h3>Vitre teintée</h3>
+                        <p>Agit comme une couche de lavis. Peut contrôler les teintes et nuances de couleur.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Teinture</h3>
+                        <p>Pour coloré laine et pierre avec une grande variété de couleurs.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Transparence</h3>
+                        <p>Peut jouer avec la transparence de certains matériaux.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Accès facile</h3>
+                        <p>Se logger avec sa licence Microsoft d'éducation ou professionnelle.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Multiplateforme</h3>
+                        <p>Facile d'accès sur mobile et ordinateur pour tous les élèves.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Multijoueur local</h3>
+                        <p>Support PX/FR pour le multijoueur local avec le professeur.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2><span class="icon">✗</span> Contre</h2>
+                <div class="cons-box">
+                    <h3>✗ Inconvénients</h3>
+                    <ul>
+                        <li>✗ Doit avoir <strong>monde plat</strong> (dans paramètres)</li>
+                        <li>✗ Dessus des blocs pas toujours pareil que leurs côtés</li>
+                        <li>✗ Dans paramètres, <strong>triche</strong> - Doit mettre le jour éternel pour voir les vraies couleurs</li>
+                        <li>✗ <strong>Mode programme</strong> - Tier peut construire automatiquement mais éviter avec mode survie (accès limité aux blocs)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2><span class="icon">🖼</span> Images de référence</h2>
+                <div class="image-gallery">
+                    <div class="gallery-item">
+                        <img src="https://static.wikicdn.com/images/minecraft/items/gray_wool.png" alt="Laine Grise" onerror="this.style.background='#888'; this.alt='Laine Grise';">
+                        <p>Laine Grise</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://static.wikicdn.com/images/minecraft/blocks/bedrock.png" alt="Bloc Bedrock" onerror="this.style.background='#333'; this.alt='Bloc Bedrock';">
+                        <p>Bloc Bedrock</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://static.wikicdn.com/images/minecraft/items/netherite_ingot.png" alt="Bloc Netherite" onerror="this.style.background='#4a4a4a'; this.alt='Bloc Netherite';">
+                        <p>Bloc de Netherite</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://static.wikicdn.com/images/minecraft/blocks/mossy_cobblestone.png" alt="Mousse Pâle" onerror="this.style.background='#6b8e6b'; this.alt='Mousse Pâle';">
+                        <p>Mousse Pâle Suspendue</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comfy UI Page -->
+        <div id="comfyui" class="page" style="display: none;">
+            <div class="comfyui-header ai-glow">
+                <h1 class="editable-content" contenteditable="false">Comfy UI</h1>
+                <p class="editable-content" contenteditable="false">Intelligence artificielle pour arts visuels</p>
+            </div>
+
+            <div class="info-section">
+                <h2><span class="icon">✓</span> Pour</h2>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Test gratuit disponible</h3>
+                        <p>Possibilité de tester l'outil gratuitement avant de s'engager.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Open source</h3>
+                        <p>Code non privé - peut modifier la programmation selon ses besoins.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Droits d'auteur</h3>
+                        <p>Les images générées sont la propriété de l'utilisateur, sous réserve du respect des licences des modèles spécifiques (ex: Stable Diffusion, Flux).</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Plusieurs fonctionnalités</h3>
+                        <p>Modifier ou créer vidéo, image, audio, IA générative de texte vers image.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Texture et perspective</h3>
+                        <p>Peut changer les textures et la perspective des images générées.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Masque comme Photoshop</h3>
+                        <p>Fonctionnalités de masquage avancées similaires à Photoshop.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2><span class="icon">✗</span> Contre</h2>
+                <div class="cons-box">
+                    <h3>✗ Inconvénients</h3>
+                    <ul>
+                        <li>✗ <strong>Moins intuitif</strong> - Long à apprendre pour les débutants</li>
+                        <li>✗ <strong>Pas étudiant friendly</strong> - Courbe d'apprentissage abrupte</li>
+                        <li>✗ <strong>Chargement long</strong> - Plusieurs modifications prennent du temps à charger</li>
+                        <li>✗ <strong>Prompt précis requis</strong> - Doit être très précis, sinon l'image est modifiée entièrement</li>
+                        <li>✗ <strong>Retour en arrière limité</strong> - Possible en effaçant ce qui a été écrit en dernier</li>
+                        <li>✗ <strong>Nécessite savoir écrire</strong> - Compétence d'écriture obligatoire pour utiliser</li>
+                        <li>✗ <strong>Interface en anglais uniquement</strong> - Pas de traduction française</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2><span class="icon">🖼</span> Images de référence</h2>
+                <div class="image-gallery">
+                    <div class="gallery-item">
+                        <img src="https://img.icons8.com/color/96/artificial-intelligence.png" alt="IA">
+                        <p>Intelligence Artificielle</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.icons8.com/color/96/image.png" alt="Génération d'images">
+                        <p>Génération d'Images</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.icons8.com/color/96/neural-network.png" alt="Réseau neuronal">
+                        <p>Réseau Neuronal</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.icons8.com/color/96/creative.png" alt="Créativité">
+                        <p>Créativité IA</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page vide -->
+        <div id="vide" class="page" style="display: none;">
+            <div class="minecraft-header" style="background: linear-gradient(135deg, #6366f1, #8b5cf6, #a855f7);">
+                <h1 class="editable-content" contenteditable="false">À venir</h1>
+                <p class="editable-content" contenteditable="false">Cette page est en cours de préparation...</p>
+            </div>
+            <div class="info-section" style="text-align: center; padding: 4rem;">
+                <p style="font-size: 1.2rem; color: #666;">Contenu à venir bientôt!</p>
+            </div>
+        </div>
+
+        <!-- TIC Simples Page -->
+        <div id="simples" class="page" style="display: none;">
+            <div class="minecraft-header" style="background: linear-gradient(135deg, #ec4899, #f43f5e, #e11d48);">
+                <h1 class="editable-content" contenteditable="false">Plusieurs TIC simples</h1>
+                <p class="editable-content" contenteditable="false">Outils simples mais à ne pas oublier</p>
+            </div>
+
+            <div class="info-section">
+                <h2><span class="icon">📱</span> Réseaux & Médias</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>YouTube</h3>
+                        <p>Tutoriels, chaînes éducatives, inspiration artistique</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Pinterest</h3>
+                        <p>Exploration visuelle, recherche d'inspiration, moodboards</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>LinkedIn</h3>
+                        <p>Réseau professionnel, exposition de travaux</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Netflix</h3>
+                        <p>Ressource visuelle, documentaires d'art</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2><span class="icon">📝</span> Traitement de texte</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Word</h3>
+                        <p>Traitement de texte, mises en forme</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Google Doc</h3>
+                        <p>Collaboration en temps réel, partage facile</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Google</h3>
+                        <p>Recherche, informations, ressources</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2><span class="icon">💬</span> Communication</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Zoom</h3>
+                        <p>Visioconférences, cours à distance</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Teams</h3>
+                        <p>Collaboration, partage, whiteboards intégrés</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Outlook</h3>
+                        <p>Courriels, organisation, calendrier</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Omnivox</h3>
+                        <p>Communication école-parents-élèves</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2><span class="icon">🎮</span> Pédagogie & Évaluation</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Kahoot</h3>
+                        <p>Quiz ludiques, évaluation interactive</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Wooclap</h3>
+                        <p>Interactivité en classe, questions en direct</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>MentiMeter</h3>
+                        <p>Sondages en direct, nuages de mots</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Mon-oral.net</h3>
+                        <p>Préparation aux examens oraux</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2><span class="icon">🎨</span> Création & Design</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Suite Adobe</h3>
+                        <p>Photoshop, Illustrator, outils créatifs professionnels</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Autodesk SketchBook</h3>
+                        <p>Dessin numérique, croquis, outils naturels</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Photoshop</h3>
+                        <p>Édition d'images, retouche, composition</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Création numérique</h3>
+                        <p>Logos, design graphique, branding</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2><span class="icon">🖌️</span> Arts Visuels</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Croquis-notes</h3>
+                        <p>Prise de notes visuelle, sketchnoting</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Hey Clay</h3>
+                        <p>Modelage numérique 3D, sculpture interactive</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Animation</h3>
+                        <p>Création animée, stop-motion</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Vidéo</h3>
+                        <p>Montage, création visuelle</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Arts numériques</h3>
+                        <p>Création digitale, painting</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2><span class="icon">☁️</span> Stockage & Plateformes</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Moodle</h3>
+                        <p>Plateforme de cours en ligne</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>OneDrive</h3>
+                        <p>Stockage cloud, partage de fichiers</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Microsoft</h3>
+                        <p>Suite bureautique complète</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2><span class="icon">🧩</span> Outils collaboratifs</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>FigJam / Freeform</h3>
+                        <p>Tableau blanc collaboratif (remplace Miro)</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>MonsterLand</h3>
+                        <p>Cadavre exquis à distance avec d'autres élèves</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Whiteboard.chat</h3>
+                        <p>Tableau blanc avec Teams</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Sketchpad</h3>
+                        <p>Compatible avec Teams, dessin collaboratif</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Padlet</h3>
+                        <p>Pratiquer oral, mur collaboratif vidéo</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2><span class="icon">🔍</span> Outils spécialisés Arts</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>SplitImage</h3>
+                        <p>Diviser une image en dessin pour reproduction</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Odd One Out</h3>
+                        <p>Repérer les images générées par IA</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Museo.app</h3>
+                        <p>Inspirations, références artistiques</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Adobe Color</h3>
+                        <p>Palette de couleurs, harmonie</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Relight</h3>
+                        <p>Travailler l'éclairage des images</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Cultureo</h3>
+                        <p>Histoire de l'art avec quiz</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2><span class="icon">🌐</span> Sites Internet</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Sites Internet</h3>
+                        <p>Ressources en ligne, références</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Admin Panel Toggle -->
+    <button class="admin-toggle" onclick="toggleAdminPanel()">⚙</button>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <h3>Panneau d'administration</h3>
+        <input type="text" id="adminTitle" placeholder="Nouveau titre...">
+        <textarea id="adminContent" placeholder="Nouveau contenu..." rows="4"></textarea>
+        <button onclick="addContent()">Ajouter du contenu</button>
+        <button onclick="addImage()">Ajouter une image</button>
+        <hr style="margin: 1rem 0; border: none; border-top: 1px solid #ddd;">
+        <h3 style="font-size: 1rem;">Mode édition</h3>
+        <button onclick="toggleEditMode()" id="editModeBtn">Activer le mode édition</button>
+        <hr style="margin: 1rem 0; border: none; border-top: 1px solid #ddd;">
+        <h3 style="font-size: 1rem;">Actions</h3>
+        <button onclick="exportContent()">Exporter le site</button>
+        <input type="file" id="importFile" accept=".html" style="display: none;" onchange="importContent(event)">
+        <button onclick="document.getElementById('importFile').click()">Importer un site</button>
+    </div>
+
+    <script>
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+            document.getElementById(pageId).style.display = 'block';
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Admin Panel
+        function toggleAdminPanel() {
+            document.getElementById('adminPanel').classList.toggle('active');
+        }
+
+        // Edit Mode
+        function toggleEditMode() {
+            const btn = document.getElementById('editModeBtn');
+            const isActive = btn.textContent === 'Désactiver le mode édition';
+            
+            document.querySelectorAll('.editable-content').forEach(el => {
+                el.contentEditable = !isActive;
+            });
+            
+            document.body.classList.toggle('admin-mode', !isActive);
+            btn.textContent = isActive ? 'Activer le mode édition' : 'Désactiver le mode édition';
+        }
+
+        // Add Content
+        function addContent() {
+            const title = document.getElementById('adminTitle').value;
+            const content = document.getElementById('adminContent').value;
+            
+            if (title || content) {
+                const section = document.createElement('div');
+                section.className = 'info-section';
+                section.innerHTML = `
+                    <h2 class="editable-content" contenteditable="false">${title || 'Nouveau titre'}</h2>
+                    <p class="editable-content" contenteditable="false">${content}</p>
+                `;
+                document.querySelector('.page:not([style*="none"])').appendChild(section);
+                
+                document.getElementById('adminTitle').value = '';
+                document.getElementById('adminContent').value = '';
+            }
+        }
+
+        // Add Image
+        function addImage() {
+            const url = prompt('URL de l\'image:');
+            const caption = prompt('Légende:');
+            
+            if (url) {
+                const gallery = document.querySelector('#minecraft .image-gallery');
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                item.innerHTML = `
+                    <img src="${url}" alt="${caption || 'Image'}">
+                    <p>${caption || 'Image'}</p>
+                `;
+                gallery.appendChild(item);
+            }
+        }
+
+        // Export Content
+        function exportContent() {
+            const content = document.documentElement.outerHTML;
+            const blob = new Blob([content], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'site_tic_arts_visuel.html';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Import Content
+        function importContent(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.body.innerHTML = e.target.result;
+                };
+                reader.readAsText(file);
+            }
+        }
+    </script>
+</body>
+</html>
